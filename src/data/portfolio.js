@@ -6,7 +6,7 @@ export const profile = {
   email: 'chhembunheng77@gmail.com',
   github: 'https://github.com/chhembunheng',
   linkedin: 'https://www.linkedin.com/in/chhem-bunheng-25725b295/',
-  telegram: 'https://t.me/henggdev_04',
+  telegram: 'https://t.me/chhem_bunheng',
   summary: 'Backend developer and team lead with three years of experience building enterprise web applications, REST APIs, and microservices with PHP, Node.js, and Java. At WINTECH, I lead development on university management platforms and work on tuition payment integrations, digital academic credentials, and the infrastructure that keeps those systems running.'
 }
 

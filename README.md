@@ -1,5 +1,27 @@
-# Vue 3 + Vite
+# Chhem Bunheng · Developer Portfolio
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+Personal portfolio and web résumé for Chhem Bunheng, a backend developer and team lead based in Phnom Penh, Cambodia. It brings together my projects, professional experience, and technical skills.
 
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+[Website](https://henggdeveloper.me/) · [GitHub](https://github.com/chhembunheng) · [Telegram @chhem_bunheng](https://t.me/chhem_bunheng)
+
+## Local development
+
+Install dependencies and start the Vite development server from the project directory.
+
+```bash
+pnpm install
+pnpm dev
+```
+
+## Production build
+
+```bash
+pnpm build
+pnpm preview
+```
+
+The production build is written to `dist/`. For static hosting, serve `index.html` for routes such as `/resume` and `/experience` so direct page links work.
+
+## Updating the site
+
+The site uses Vue 3, Vue Router, and Vite. Profile details, projects, experience, and résumé content are shared in [`src/data/portfolio.js`](src/data/portfolio.js).
