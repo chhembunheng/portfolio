@@ -1,415 +1,127 @@
 <template>
-  <section class="resume-page">
-    <div class="container">
+  <section class="container resume-page">
+    <article class="resume-sheet" aria-labelledby="resume-name">
       <header class="resume-header">
-        <div class="identity">
-          <span class="eyebrow">Resume</span>
-          <h1 class="h1-serif">Chhem Bunheng</h1>
-          <p>Full Stack Developer / Laravel Specialist</p>
+        <div>
+          <p class="meta">Résumé</p>
+          <h1 id="resume-name">{{ profile.name }}</h1>
+          <p class="resume-role">{{ profile.role }}</p>
+          <ul class="resume-links">
+            <li>{{ profile.location }}</li>
+            <li><a :href="'mailto:' + profile.email">{{ profile.email }}</a></li>
+            <li><a :href="profile.github">GitHub ↗</a></li>
+            <li><a :href="profile.linkedin">LinkedIn ↗</a></li>
+          </ul>
         </div>
-
-        <div class="resume-actions">
-          <a class="btn-outline" href="/chhem_bunheng.pdf" download>Download CV</a>
-          <a class="text-link" href="/chhem_bunheng.pdf" target="_blank" rel="noopener">Open PDF</a>
-        </div>
+        <img class="resume-photo" src="/profile.png" alt="Chhem Bunheng" width="682" height="1024">
       </header>
 
-      <div class="cv-sheet">
-        <aside class="cv-sidebar">
-          <img src="/profile.png" alt="Chhem Bunheng" class="profile-photo">
+      <section class="resume-block">
+        <h2>Professional summary</h2>
+        <p>{{ profile.summary }}</p>
+      </section>
 
-          <section class="side-block">
-            <h2>Contact</h2>
-            <a href="mailto:chhembunheng77@gmail.com">chhembunheng77@gmail.com</a>
-            <span>Phnom Penh, Cambodia</span>
-            <a href="https://github.com/chhembunheng" target="_blank" rel="noopener">GitHub</a>
-            <a href="https://t.me/henggdev_04" target="_blank" rel="noopener">Telegram</a>
-          </section>
+      <section class="resume-block">
+        <h2>Professional experience</h2>
+        <p class="resume-company">{{ profile.company }}</p>
+        <article v-for="role in roles" :key="role.title" class="resume-entry">
+          <header>
+            <h3>{{ role.title }}</h3>
+            <span class="meta">{{ role.period }}</span>
+          </header>
+          <p>{{ role.summary }}</p>
+          <ul>
+            <li v-for="highlight in role.highlights" :key="highlight">{{ highlight }}</li>
+          </ul>
+        </article>
+      </section>
 
-          <section class="side-block">
-            <h2>Primary Skills</h2>
-            <div class="compact-tags">
-              <span v-for="skill in primarySkills" :key="skill">{{ skill }}</span>
-            </div>
-          </section>
+      <section class="resume-block">
+        <h2>Featured engineering project</h2>
+        <article class="resume-entry">
+          <header>
+            <h3>{{ accountService.title }}</h3>
+            <a :href="accountService.url" class="text-link">GitHub repository ↗</a>
+          </header>
+          <p>{{ accountService.description }}</p>
+          <ul class="tags">
+            <li v-for="tech in accountService.stack" :key="tech">{{ tech }}</li>
+          </ul>
+        </article>
+      </section>
 
-          <section class="side-block">
-            <h2>Tools</h2>
-            <ul>
-              <li v-for="tool in tools" :key="tool">{{ tool }}</li>
-            </ul>
-          </section>
-        </aside>
+      <section class="resume-block">
+        <h2>Education</h2>
+        <p class="resume-company">{{ university }}</p>
+        <article v-for="program in education" :key="program.title" class="resume-entry">
+          <header>
+            <h3>{{ program.title }}</h3>
+            <span class="meta">{{ program.period }}</span>
+          </header>
+        </article>
+      </section>
 
-        <main class="cv-main">
-          <section class="cv-section summary-section">
-            <h2>Professional Summary</h2>
-            <p>
-              Full Stack Developer with production experience building Laravel and PHP-based
-              education systems, including university management workflows, school portals,
-              REST APIs, scoring logic, payment flows, attendance tracking, and PDF reports.
-            </p>
-          </section>
+      <section class="resume-block">
+        <h2>Technical skills</h2>
+        <dl class="skills-list">
+          <div v-for="group in skillGroups" :key="group.title">
+            <dt>{{ group.title }}</dt>
+            <dd>{{ group.items.join(', ') }}</dd>
+          </div>
+        </dl>
+      </section>
 
-          <section class="cv-section">
-            <h2>Experience</h2>
-            <article class="cv-role">
-              <div class="role-line">
-                <div>
-                  <h3>Full Stack Developer</h3>
-                  <span>WINTECH Co., Ltd</span>
-                </div>
-                <strong>2023 - Present</strong>
-              </div>
-
-              <ul class="bullet-list">
-                <li v-for="item in experienceBullets" :key="item">{{ item }}</li>
-              </ul>
-            </article>
-          </section>
-
-          <section class="cv-section">
-            <h2>Technical Skills</h2>
-            <div class="skill-matrix">
-              <div v-for="group in skillGroups" :key="group.title" class="skill-group">
-                <h3>{{ group.title }}</h3>
-                <p>{{ group.items.join(', ') }}</p>
-              </div>
-            </div>
-          </section>
-
-          <section class="cv-section">
-            <h2>Selected Systems</h2>
-            <div class="system-list">
-              <article v-for="system in systems" :key="system.name">
-                <h3>{{ system.name }}</h3>
-                <p>{{ system.scope }}</p>
-              </article>
-            </div>
-          </section>
-
-          <section class="cv-section">
-            <h2>Education</h2>
-            <div class="education-row">
-              <div>
-                <h3>BSc Software Engineering</h3>
-                <p>BELTEI International University</p>
-              </div>
-              <strong>Graduated</strong>
-            </div>
-          </section>
-        </main>
-      </div>
-    </div>
+      <section class="resume-block">
+        <h2>Languages</h2>
+        <dl class="languages">
+          <div v-for="language in languages" :key="language.name">
+            <dt>{{ language.name }}</dt>
+            <dd>{{ language.level }}</dd>
+          </div>
+        </dl>
+      </section>
+    </article>
   </section>
 </template>
 
 <script setup>
-const primarySkills = [
-  'Laravel',
-  'PHP',
-  'Vue.js',
-  'MySQL',
-  'REST API',
-  'CodeIgniter'
-]
-
-const tools = [
-  'Bootstrap',
-  'jQuery',
-  'Git',
-  'PDF reports',
-  'WebView API',
-  'Mobile API integration'
-]
-
-const experienceBullets = [
-  'Developed Laravel modules for scholarship, payment, student registration, scoring, attendance, and reporting workflows.',
-  'Built REST API and WebView API integrations consumed by school mobile applications.',
-  'Fixed scoring, reporting, and data consistency issues across education management systems.',
-  'Worked with MySQL-backed admin systems, Blade/jQuery interfaces, and multi-module PHP applications.',
-  'Collaborated with team leads to deliver assigned features, bug fixes, and report exports.'
-]
-
-const skillGroups = [
-  {
-    title: 'Backend',
-    items: ['Laravel', 'PHP', 'CodeIgniter', 'REST APIs', 'Validation', 'CRUD workflows']
-  },
-  {
-    title: 'Frontend',
-    items: ['Vue.js', 'Blade', 'jQuery', 'Bootstrap', 'Responsive UI']
-  },
-  {
-    title: 'Database & Reports',
-    items: ['MySQL', 'Academic scoring', 'Payment records', 'Attendance data', 'PDF generation']
-  }
-]
-
-const systems = [
-  {
-    name: 'BELTEI International University',
-    scope: 'University management modules for scholarship, payment, registration, scoring, and attendance.'
-  },
-  {
-    name: 'BELTEI International School',
-    scope: 'School portal features, report generation, maintenance, and assigned development tasks.'
-  },
-  {
-    name: 'World / Greenfield International School',
-    scope: 'Score fixes, mobile API endpoints, PDF reports, and WebView integration.'
-  }
-]
+import { accountService, education, languages, profile, roles, skillGroups, university } from '../data/portfolio'
 </script>
 
 <style scoped>
-.resume-page {
-  min-height: 100vh;
-  padding: 130px 0 120px;
+.resume-page { padding-block: clamp(1.5rem, 5vw, 4rem); }
+.resume-sheet { width: min(100%, 940px); margin-inline: auto; padding: clamp(1.15rem, 5vw, 3.5rem); border: 1px solid var(--rule); background: var(--surface); }
+.resume-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; column-gap: 1rem; }
+.resume-header h1 { font: 700 clamp(2.6rem, 5.4vw, 4.25rem)/1 var(--font-sans); letter-spacing: -.05em; margin-top: .35rem; }
+.resume-role { font-weight: 700; margin-top: .65rem; }
+.resume-links { display: flex; flex-wrap: wrap; gap: .22rem .9rem; list-style: none; padding: 0; margin-top: .65rem; color: var(--muted); font-size: .88rem; overflow-wrap: anywhere; }
+.resume-links a { text-decoration: underline; text-underline-offset: .2em; }
+.resume-links a:hover { color: var(--accent); }
+.resume-photo { width: clamp(62px, 10vw, 104px); height: auto; aspect-ratio: .81; object-fit: cover; object-position: center top; background: var(--surface-alt); border: 1px solid var(--rule); }
+.resume-block { margin-top: 1.35rem; }
+.resume-block h2 { padding-bottom: .28rem; margin-bottom: .55rem; border-bottom: 1px solid var(--ink); color: var(--ink); font: 600 .74rem var(--font-mono); letter-spacing: .07em; text-transform: uppercase; }
+.resume-block p, .resume-block li, .resume-block dd { color: var(--muted); font-size: .92rem; }
+.resume-company { font-weight: 700; }
+.resume-entry { margin-top: .5rem; }
+.resume-entry + .resume-entry { margin-top: .85rem; }
+.resume-entry header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .12rem 1rem; }
+.resume-entry h3, dt { font-size: .93rem; font-weight: 700; }
+.resume-entry p, .resume-entry ul { margin-top: .3rem; }
+.resume-entry ul:not(.tags) { padding-left: 1.1rem; }
+.resume-entry li + li { margin-top: .18rem; }
+.resume-entry .tags li { font-size: .75rem; margin: 0; }
+.skills-list { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem 1rem; }
+.languages { display: flex; flex-wrap: wrap; gap: .45rem 1rem; }
+.languages div { display: flex; align-items: baseline; gap: .35rem; }
+@media (max-width: 550px) {
+  .resume-header h1 { font-size: clamp(1.7rem, 6vw, 2.55rem); }
+  .resume-header { column-gap: .5rem; }
+  .resume-links { flex-direction: column; }
+  .skills-list { grid-template-columns: 1fr; }
 }
-
-.resume-header {
-  display: grid;
-  gap: 2rem;
-  align-items: end;
-  margin-bottom: 3rem;
-  padding-bottom: 2rem;
-  border-bottom: 1px solid var(--border-color);
-}
-
-@media (min-width: 820px) {
-  .resume-header {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-}
-
-.eyebrow,
-.cv-section h2,
-.side-block h2 {
-  color: var(--accent-gold);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.identity h1 {
-  margin: 0.7rem 0 0.5rem;
-}
-
-.identity p {
-  color: var(--text-secondary);
-  font-size: 1.15rem;
-  font-weight: 300;
-}
-
-.resume-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.25rem;
-  align-items: center;
-}
-
-.text-link {
-  color: var(--text-secondary);
-  font-size: 0.82rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  transition: color 0.25s ease;
-}
-
-.text-link:hover {
-  color: var(--accent-gold);
-}
-
-.cv-sheet {
-  display: grid;
-  border: 1px solid var(--border-color);
-  background: color-mix(in srgb, var(--surface-color) 52%, transparent);
-  backdrop-filter: blur(16px);
-}
-
-@media (min-width: 940px) {
-  .cv-sheet {
-    grid-template-columns: 300px minmax(0, 1fr);
-  }
-}
-
-.cv-sidebar {
-  padding: 2rem;
-  border-bottom: 1px solid var(--border-color);
-}
-
-@media (min-width: 940px) {
-  .cv-sidebar {
-    border-right: 1px solid var(--border-color);
-    border-bottom: 0;
-  }
-}
-
-.profile-photo {
-  display: block;
-  width: 150px;
-  height: 190px;
-  object-fit: cover;
-  object-position: center top;
-  margin-bottom: 2rem;
-  border: 1px solid var(--border-color);
-  filter: saturate(0.9) contrast(1.05);
-}
-
-.side-block {
-  display: grid;
-  gap: 0.85rem;
-  padding: 1.5rem 0;
-  border-top: 1px solid var(--border-color);
-}
-
-.side-block a,
-.side-block span,
-.side-block li {
-  color: var(--text-secondary);
-  font-size: 0.94rem;
-  font-weight: 300;
-  line-height: 1.6;
-}
-
-.side-block a:hover {
-  color: var(--accent-gold);
-}
-
-.side-block ul {
-  display: grid;
-  gap: 0.55rem;
-  list-style: none;
-}
-
-.compact-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-}
-
-.compact-tags span {
-  border: 1px solid var(--border-color);
-  color: var(--text-secondary);
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  padding: 0.42rem 0.62rem;
-  text-transform: uppercase;
-}
-
-.cv-main {
-  padding: clamp(2rem, 5vw, 4rem);
-}
-
-.cv-section {
-  padding: 2.25rem 0;
-  border-bottom: 1px solid var(--border-color);
-}
-
-.cv-section:first-child {
-  padding-top: 0;
-}
-
-.cv-section:last-child {
-  padding-bottom: 0;
-  border-bottom: 0;
-}
-
-.summary-section p,
-.cv-role > p,
-.skill-group p,
-.system-list p,
-.education-row p {
-  color: var(--text-secondary);
-  font-size: 1rem;
-  font-weight: 300;
-  line-height: 1.8;
-}
-
-.summary-section p {
-  max-width: 760px;
-  margin-top: 1rem;
-  font-size: 1.08rem;
-}
-
-.role-line,
-.education-row {
-  display: grid;
-  gap: 1rem;
-  margin-top: 1.2rem;
-}
-
-@media (min-width: 700px) {
-  .role-line,
-  .education-row {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: start;
-  }
-}
-
-.role-line h3,
-.education-row h3,
-.skill-group h3,
-.system-list h3 {
-  font-family: var(--font-serif);
-  font-size: 1.35rem;
-  font-weight: 400;
-  line-height: 1.3;
-}
-
-.role-line span,
-.role-line strong,
-.education-row strong {
-  color: var(--text-tertiary);
-  font-size: 0.82rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.bullet-list {
-  display: grid;
-  gap: 0.8rem;
-  margin-top: 1.5rem;
-  padding-left: 1.1rem;
-}
-
-.bullet-list li {
-  color: var(--text-secondary);
-  font-size: 0.98rem;
-  font-weight: 300;
-  line-height: 1.75;
-}
-
-.skill-matrix,
-.system-list {
-  display: grid;
-  gap: 1.25rem;
-  margin-top: 1.5rem;
-}
-
-@media (min-width: 760px) {
-  .skill-matrix {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-.skill-group,
-.system-list article {
-  padding-top: 1.2rem;
-  border-top: 1px solid var(--border-color);
-}
-
-.skill-group h3,
-.system-list h3 {
-  margin-bottom: 0.55rem;
-}
-
-@media (max-width: 720px) {
-  .resume-page {
-    padding: 100px 0 80px;
-  }
+@media print {
+  .resume-page, .resume-sheet { padding: 0; border: 0; }
+  .resume-sheet { background: #fff; color: #111; }
+  .resume-entry { break-inside: avoid; }
 }
 </style>

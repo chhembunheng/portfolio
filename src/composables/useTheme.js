@@ -1,23 +1,14 @@
 import { ref, watchEffect } from 'vue'
 
-const theme = ref(localStorage.getItem('theme') || 'dark')
+const theme = ref(localStorage.getItem('theme') === 'dark' ? 'dark' : 'light')
 
 watchEffect(() => {
-  const html = document.documentElement
-  if (theme.value === 'light') {
-    html.classList.add('light-mode')
-    html.classList.remove('dark-mode')
-  } else {
-    html.classList.add('dark-mode')
-    html.classList.remove('light-mode')
-  }
+  document.documentElement.dataset.theme = theme.value
   localStorage.setItem('theme', theme.value)
-
-  window.dispatchEvent(new CustomEvent('theme-changed', { detail: theme.value }))
 })
 
 export function useTheme() {
-  const toggleTheme = () => {
+  function toggleTheme() {
     theme.value = theme.value === 'dark' ? 'light' : 'dark'
   }
 

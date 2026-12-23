@@ -1,58 +1,25 @@
 <template>
-  <header class="navbar">
+  <header class="site-header">
     <div class="container nav-inner">
-      <router-link to="/" class="brand" @click="closeMenu" aria-label="Chhem Bunheng - Home">
-        <svg class="brand-logo" viewBox="0 0 72 56" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <text
-            x="36" y="46"
-            font-family="Cinzel, serif"
-            font-size="44"
-            font-weight="400"
-            fill="var(--accent-gold)"
-            text-anchor="middle"
-            letter-spacing="-2"
-          >CB</text>
-        </svg>
+      <router-link to="/" class="brand" aria-label="Chhem Bunheng home" @click="menuOpen = false">
+        <span class="monogram" aria-hidden="true">CB</span>
+        <span>Chhem Bunheng</span>
       </router-link>
 
-      <!-- Desktop Nav -->
-      <nav class="nav-links desktop-only">
-        <router-link to="/work" class="nav-link" active-class="active">Work</router-link>
-        <router-link to="/skills" class="nav-link" active-class="active">Expertise</router-link>
-        <router-link to="/experience" class="nav-link" active-class="active">Journey</router-link>
-        <router-link to="/resume" class="nav-link" active-class="active">Resume</router-link>
-        <router-link to="/contact" class="nav-link" active-class="active">Contact</router-link>
+      <nav id="portfolio-navigation" :class="{ open: menuOpen }" aria-label="Main navigation">
+        <router-link v-for="item in items" :key="item.path" :to="item.path" @click="menuOpen = false">{{ item.label }}</router-link>
       </nav>
 
-      <!-- Mobile Toggle -->
       <div class="nav-actions">
-        <button class="theme-toggle" @click="toggleTheme" aria-label="Toggle Theme">
-          <svg v-if="theme === 'dark'" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-sun"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-          <svg v-else xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        <button class="icon-button" type="button" :aria-label="theme === 'dark' ? 'Use light theme' : 'Use dark theme'" @click="toggleTheme">
+          <span aria-hidden="true">◐</span>
         </button>
-
-        <button class="mobile-toggle mobile-only" @click="menuOpen = !menuOpen" aria-label="Toggle Menu">
-          <span class="line" :class="{ 'open': menuOpen }"></span>
-          <span class="line" :class="{ 'open': menuOpen }"></span>
+        <router-link to="/resume" class="button button-outline resume-nav" @click="menuOpen = false">Résumé <span aria-hidden="true">↗</span></router-link>
+        <button class="icon-button menu-button" type="button" :aria-expanded="menuOpen" aria-controls="portfolio-navigation" @click="menuOpen = !menuOpen">
+          {{ menuOpen ? 'Close' : 'Menu' }}
         </button>
       </div>
     </div>
-
-    <!-- Mobile Fullscreen Menu -->
-    <Teleport to="body">
-      <transition name="fade-menu">
-        <div v-if="menuOpen" class="mobile-menu mobile-only">
-          <nav class="mobile-nav-links">
-            <router-link to="/" class="mobile-link" active-class="active" @click="closeMenu">Home</router-link>
-            <router-link to="/work" class="mobile-link" active-class="active" @click="closeMenu">Work</router-link>
-            <router-link to="/skills" class="mobile-link" active-class="active" @click="closeMenu">Expertise</router-link>
-            <router-link to="/experience" class="mobile-link" active-class="active" @click="closeMenu">Journey</router-link>
-            <router-link to="/resume" class="mobile-link" active-class="active" @click="closeMenu">Resume</router-link>
-            <router-link to="/contact" class="mobile-link" active-class="active" @click="closeMenu">Contact</router-link>
-          </nav>
-        </div>
-      </transition>
-    </Teleport>
   </header>
 </template>
 
@@ -62,187 +29,37 @@ import { useTheme } from '../composables/useTheme'
 
 const menuOpen = ref(false)
 const { theme, toggleTheme } = useTheme()
-
-const closeMenu = () => {
-  menuOpen.value = false
-}
+const items = [
+  { label: 'Work', path: '/work' },
+  { label: 'Experience', path: '/experience' },
+  { label: 'Skills', path: '/skills' },
+  { label: 'Contact', path: '/contact' }
+]
 </script>
 
 <style scoped>
-.navbar {
-  position: fixed;
-  top: 0;
-  width: 100%;
-  padding: 1.5rem 0;
-  background: var(--nav-bg);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border-color);
-  z-index: 1000;
-  transition: background 0.4s ease, padding 0.3s ease, border-color 0.4s ease;
+.site-header { border-bottom: 1px solid var(--rule); position: relative; z-index: 2; }
+.nav-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; font-size: .95rem; font-weight: 700; white-space: nowrap; }
+.monogram { display: grid; place-items: center; width: 33px; height: 33px; background: var(--primary); color: var(--button-text); font: 500 .76rem var(--font-mono); }
+nav, .nav-actions { display: flex; align-items: center; gap: clamp(.75rem, 2vw, 1.8rem); }
+nav a { color: var(--muted); font-size: .87rem; font-weight: 600; }
+nav a:hover, nav a.router-link-active { color: var(--accent); }
+.nav-actions { gap: .55rem; }
+.icon-button { display: grid; place-items: center; padding: .35rem; min-inline-size: 2.35rem; min-block-size: 2.35rem; border: 1px solid transparent; background: transparent; cursor: pointer; }
+.icon-button:hover { border-color: var(--rule); }
+.icon-button span { font-size: 1.15rem; line-height: 1; }
+.resume-nav { min-height: 2.4rem; padding-inline: .75rem; }
+.resume-nav.router-link-active { border-color: var(--primary); }
+.menu-button { display: none; }
+@media (max-width: 780px) {
+  .nav-inner { min-height: 64px; }
+  nav { display: none; }
+  nav.open { display: grid; gap: 0; position: absolute; top: 100%; inset-inline: 0; background: var(--surface); border-bottom: 1px solid var(--rule); padding: .5rem 1.125rem; }
+  nav a { padding: .75rem; }
+  .menu-button { display: grid; font-size: .8rem; }
 }
-
-@media (min-width: 768px) {
-  .navbar { padding: 2rem 0; }
-}
-
-.nav-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  z-index: 1001;
-}
-
-.brand-logo {
-  height: 44px;
-  width: auto;
-  display: block;
-  transition: opacity 0.3s ease, transform 0.3s ease;
-}
-
-.brand:hover .brand-logo {
-  opacity: 0.75;
-  transform: scale(1.05);
-}
-
-@media (min-width: 768px) {
-  .brand-logo { height: 52px; }
-}
-
-.desktop-only { display: none; }
-.mobile-only { display: block; }
-
-@media (min-width: 768px) {
-  .desktop-only { display: flex; }
-  .mobile-only { display: none; }
-}
-
-/* Desktop Links */
-.nav-links {
-  gap: 3rem;
-}
-
-.nav-link {
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--text-secondary);
-  transition: color 0.3s ease;
-  position: relative;
-}
-
-.nav-link:hover,
-.nav-link.active {
-  color: var(--text-primary);
-}
-
-/* Mobile Toggle & Actions */
-.nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  z-index: 1001;
-}
-
-.theme-toggle {
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: var(--text-primary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: color 0.3s ease, transform 0.3s ease;
-}
-
-.theme-toggle:hover {
-  color: var(--accent-gold);
-  transform: scale(1.1);
-}
-
-.mobile-toggle {
-  background: none;
-  border: none;
-  cursor: pointer;
-  width: 30px;
-  height: 20px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-@media (min-width: 768px) {
-  .mobile-toggle {
-    display: none;
-  }
-}
-
-.line {
-  display: block;
-  width: 100%;
-  height: 1px;
-  background: var(--text-primary);
-  transition: transform 0.3s ease, opacity 0.3s ease;
-  transform-origin: center;
-}
-
-.line.open:first-child {
-  transform: translateY(9.5px) rotate(45deg);
-}
-
-.line.open:last-child {
-  transform: translateY(-9.5px) rotate(-45deg);
-}
-
-/* Mobile Fullscreen Menu */
-.mobile-menu {
-  position: fixed;
-  inset: 0;
-  background: var(--bg-color);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  z-index: 999;
-}
-
-@media (min-width: 768px) {
-  .mobile-menu {
-    display: none;
-  }
-}
-
-.mobile-nav-links {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  text-align: center;
-}
-
-.mobile-link {
-  font-family: var(--font-serif);
-  font-size: 2.5rem;
-  color: var(--text-secondary);
-  transition: color 0.3s ease;
-}
-
-.mobile-link:hover,
-.mobile-link.active {
-  color: var(--text-primary);
-}
-
-/* Transitions */
-.fade-menu-enter-active,
-.fade-menu-leave-active {
-  transition: opacity 0.3s ease;
-}
-
-.fade-menu-enter-from,
-.fade-menu-leave-to {
-  opacity: 0;
+@media (max-width: 480px) {
+  .brand > span:last-child { display: none; }
 }
 </style>

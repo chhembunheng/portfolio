@@ -1,51 +1,22 @@
 <template>
-  <footer class="footer">
+  <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="footer-left">
-        <span class="footer-brand">C. BUNHENG</span>
-        <span class="footer-year">&copy; {{ new Date().getFullYear() }}</span>
-      </div>
-      
-      <div class="footer-right">
-        <span class="footer-note">Designed & Engineered with Precision.</span>
+      <p>© {{ new Date().getFullYear() }} {{ profile.name }}</p>
+      <div>
+        <a :href="profile.github">GitHub</a>
+        <a :href="profile.linkedin">LinkedIn</a>
+        <a :href="'mailto:' + profile.email">Email</a>
       </div>
     </div>
   </footer>
 </template>
 
+<script setup>
+import { profile } from '../data/portfolio'
+</script>
+
 <style scoped>
-.footer {
-  border-top: 1px solid var(--border-color);
-  padding: 3rem 0;
-  margin-top: auto;
-}
-
-.footer-inner {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  align-items: center;
-  text-align: center;
-}
-
-@media (min-width: 768px) {
-  .footer-inner {
-    flex-direction: row;
-    justify-content: space-between;
-    text-align: left;
-  }
-}
-
-.footer-brand {
-  font-family: var(--font-serif);
-  font-size: 1.25rem;
-  margin-right: 1rem;
-}
-
-.footer-year, .footer-note {
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--text-tertiary);
-}
+.site-footer { border-top: 1px solid var(--rule); padding-block: 1.5rem; color: var(--muted); font-size: .86rem; }
+.footer-inner, .footer-inner div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .8rem 1.2rem; }
+a:hover { color: var(--accent); }
 </style>
