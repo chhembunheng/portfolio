@@ -2,7 +2,7 @@
 
 Personal portfolio and web résumé for Chhem Bunheng, a backend developer and team lead based in Phnom Penh, Cambodia. It brings together my projects, professional experience, and technical skills.
 
-[Website](https://henggdeveloper.me/) · [GitHub](https://github.com/chhembunheng) · [Telegram @chhem_bunheng](https://t.me/chhem_bunheng)
+[Website](https://chhembunheng.vercel.app/) · [GitHub](https://github.com/chhembunheng) · [Telegram @chhem_bunheng](https://t.me/chhem_bunheng)
 
 ## Local development
 
@@ -20,7 +20,7 @@ pnpm build
 pnpm preview
 ```
 
-The production build is written to `dist/`. For static hosting, serve `index.html` for routes such as `/resume` and `/experience` so direct page links work.
+The production build writes pre-rendered pages and a sitemap to `dist/`. The Vercel configuration maps routes such as `/resume` and `/experience` to their generated HTML.
 
 ## Updating the site
 

@@ -1,10 +1,16 @@
-import { createApp } from 'vue'
+import { createApp, createSSRApp } from 'vue'
 import './style.css'
 import App from './App.vue'
-import router from './router'
+import { createPortfolioRouter } from './router/index.js'
+import { updatePageMetadata } from './seo.js'
 
-const app = createApp(App)
+const container = document.getElementById('app')
+const app = container.firstElementChild ? createSSRApp(App) : createApp(App)
+const router = createPortfolioRouter()
+
+router.afterEach((to, _from, failure) => {
+  if (!failure) updatePageMetadata(to.name)
+})
 
 app.use(router)
-
-app.mount('#app')
+router.isReady().then(() => app.mount(container))
