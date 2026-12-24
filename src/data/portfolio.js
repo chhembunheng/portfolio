@@ -102,13 +102,13 @@ export const projects = [
 ]
 
 export const skillGroups = [
-  { title: 'Backend & languages', items: ['PHP', 'Laravel', 'Java', 'Spring Boot', 'Node.js', 'Express', 'JavaScript'] },
-  { title: 'Frontend', items: ['Vue.js', 'React', 'HTML5', 'CSS3'] },
-  { title: 'Databases & storage', items: ['PostgreSQL', 'MySQL', 'Oracle Database', 'SQL Server', 'Redis'] },
-  { title: 'Infrastructure', items: ['Ubuntu', 'Docker', 'Nginx', 'Git', 'GitHub Actions', 'GitLab CI'] },
-  { title: 'Architecture & integrations', items: ['REST APIs', 'Microservices', 'Bakong KHQR', 'ABA PayWay', 'Verify.gov.kh'] },
-  { title: 'Engineering practices', items: ['Technical leadership', 'Code review', 'Agile / Scrum', 'Root-cause debugging', 'API documentation'] },
-  { title: 'AI-assisted development', items: ['OpenAI Codex', 'Claude', 'Google Antigravity'] }
+  { id: 'backend', category: 'development', title: 'Backend & languages', items: ['PHP', 'Laravel', 'Java', 'Spring Boot', 'Node.js', 'Express', 'JavaScript'] },
+  { id: 'frontend', category: 'development', title: 'Frontend', items: ['Vue.js', 'React', 'HTML5', 'CSS3'] },
+  { id: 'data', category: 'systems', title: 'Databases & storage', items: ['PostgreSQL', 'MySQL', 'Oracle Database', 'SQL Server', 'Redis'] },
+  { id: 'infrastructure', category: 'systems', title: 'Infrastructure', items: ['Ubuntu', 'Docker', 'Nginx', 'Git', 'GitHub Actions', 'GitLab CI'] },
+  { id: 'integrations', category: 'integrations', title: 'Architecture & integrations', items: ['REST APIs', 'Microservices', 'Bakong KHQR', 'ABA PayWay', 'Verify.gov.kh'] },
+  { id: 'practices', category: 'engineering', title: 'Engineering practices', items: ['Technical leadership', 'Code review', 'Agile / Scrum', 'Root-cause debugging', 'API documentation'] },
+  { id: 'ai', category: 'engineering', title: 'AI-assisted development', items: ['OpenAI Codex', 'Claude', 'Google Antigravity'] }
 ]
 
 export const education = [
