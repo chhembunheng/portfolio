@@ -9,12 +9,22 @@ export function useTheme() {
     } catch {
       // A browser may block storage while still allowing theme changes.
     }
-    document.documentElement.dataset.theme = theme.value
+    applyTheme()
   })
+
+  function applyTheme() {
+    const root = document.documentElement
+    root.dataset.theme = theme.value
+
+    const canvasColor = getComputedStyle(root).getPropertyValue('--canvas').trim()
+    if (canvasColor) {
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', canvasColor)
+    }
+  }
 
   function toggleTheme() {
     theme.value = theme.value === 'dark' ? 'light' : 'dark'
-    document.documentElement.dataset.theme = theme.value
+    applyTheme()
     try {
       localStorage.setItem('theme', theme.value)
     } catch {

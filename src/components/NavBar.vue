@@ -11,8 +11,13 @@
       </nav>
 
       <div class="nav-actions">
-        <button class="icon-button" type="button" :aria-label="theme === 'dark' ? 'Use light theme' : 'Use dark theme'" @click="toggleTheme">
-          <span aria-hidden="true">◐</span>
+        <button
+          class="icon-button theme-button"
+          type="button"
+          :aria-label="theme === 'dark' ? 'Use light theme' : 'Use dark theme'"
+          @click="toggleTheme"
+        >
+          <component :is="theme === 'dark' ? Sun : Moon" :size="20" aria-hidden="true" focusable="false" />
         </button>
         <router-link to="/resume" class="button button-outline resume-nav" @click="menuOpen = false">Résumé <span aria-hidden="true">↗</span></router-link>
         <button class="icon-button menu-button" type="button" :aria-expanded="menuOpen" aria-controls="portfolio-navigation" @click="menuOpen = !menuOpen">
@@ -24,6 +29,7 @@
 </template>
 
 <script setup>
+import { Moon, Sun } from '@lucide/vue'
 import { ref } from 'vue'
 import { useTheme } from '../composables/useTheme'
 
@@ -48,7 +54,8 @@ nav a:hover, nav a.router-link-active { color: var(--accent); }
 .nav-actions { gap: .55rem; }
 .icon-button { display: grid; place-items: center; padding: .35rem; min-inline-size: 2.35rem; min-block-size: 2.35rem; border: 1px solid transparent; background: transparent; cursor: pointer; }
 .icon-button:hover { border-color: var(--rule); }
-.icon-button span { font-size: 1.15rem; line-height: 1; }
+.theme-button { min-inline-size: 2.4rem; min-block-size: 2.4rem; border-color: var(--rule); }
+.theme-button:hover { border-color: var(--primary); background: var(--surface-alt); }
 .resume-nav { min-height: 2.4rem; padding-inline: .75rem; }
 .resume-nav.router-link-active { border-color: var(--primary); }
 .menu-button { display: none; }

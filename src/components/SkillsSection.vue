@@ -1,5 +1,5 @@
 <template>
-  <section class="container page-section skills-directory" aria-labelledby="skills-title">
+  <section class="container page-section" aria-labelledby="skills-title">
     <header class="page-heading">
       <h1 id="skills-title">Technical skills</h1>
       <p>The tools I use to build university platforms, backend APIs, and payment integrations.</p>
@@ -131,11 +131,6 @@ function resetFilters() {
 </script>
 
 <style scoped>
-.skills-directory {
-  max-width: 64rem;
-  padding-block: clamp(2.4rem, 5.5vw, 4.5rem) 3.75rem;
-}
-
 .directory-toolbar {
   display: grid;
   grid-template-columns: minmax(0, 24rem) minmax(12.75rem, 15rem) minmax(4rem, 1fr);
