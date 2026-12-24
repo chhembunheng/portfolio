@@ -89,7 +89,8 @@ export const projects = [
     title: 'Hotel Management System',
     category: 'Academic project',
     description: 'Built room booking, guest management, billing, and availability workflows for a hotel management project.',
-    stack: ['Laravel', 'MySQL', 'Blade', 'Bootstrap']
+    stack: ['Laravel', 'MySQL', 'Blade', 'Bootstrap'],
+    url: 'https://github.com/chhembunheng/hms'
   },
   {
     title: 'Personal Portfolio',
