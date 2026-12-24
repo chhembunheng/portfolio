@@ -1,6 +1,6 @@
 <template>
   <section class="container page-section skills-directory" aria-labelledby="skills-title">
-    <header class="directory-heading">
+    <header class="page-heading">
       <h1 id="skills-title">Technical skills</h1>
       <p>The tools I use to build university platforms, backend APIs, and payment integrations.</p>
     </header>
@@ -134,19 +134,6 @@ function resetFilters() {
 .skills-directory {
   max-width: 64rem;
   padding-block: clamp(2.4rem, 5.5vw, 4.5rem) 3.75rem;
-}
-
-.directory-heading { margin-bottom: 1.5rem; }
-
-.directory-heading h1 {
-  font: 700 clamp(2rem, 4.1vw, 3rem)/1.12 var(--font-sans);
-  letter-spacing: -.045em;
-}
-
-.directory-heading p {
-  max-width: 39rem;
-  margin-top: .55rem;
-  color: var(--muted);
 }
 
 .directory-toolbar {
