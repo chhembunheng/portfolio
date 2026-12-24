@@ -51,6 +51,7 @@ export const accountService = {
 export const projects = [
   {
     title: 'University Management System',
+    company: 'WINTECH',
     category: 'Education platforms',
     description: 'Led backend development across enrollment, tuition billing, scheduling, and grading for BELTEI International University and Duon Hoa University.',
     stack: ['Laravel', 'MySQL', 'Vue.js', 'REST APIs']
@@ -65,18 +66,21 @@ export const projects = [
   },
   {
     title: 'BELTEI International School Portal',
+    company: 'WINTECH',
     category: 'School management',
     description: 'Contributed reporting modules and school management features to the BELTEI International School portal.',
     stack: ['CodeIgniter', 'MySQL', 'jQuery', 'PHP']
   },
   {
     title: 'World International School',
+    company: 'WINTECH',
     category: 'Academic systems',
     description: 'Fixed academic scoring logic and developed REST APIs that synchronized grades with the mobile application.',
     stack: ['Laravel', 'REST APIs', 'MySQL']
   },
   {
     title: 'Greenfield International School',
+    company: 'WINTECH',
     category: 'Academic systems',
     description: 'Worked on academic score management, report generation, and the WebView API used by the school’s mobile application.',
     stack: ['Laravel', 'MySQL', 'WebView API']
