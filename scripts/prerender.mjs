@@ -1,8 +1,8 @@
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { build } from 'vite'
-import { metaAttribute, pageMetadata, pages, profileSchema } from '../src/seo.js'
+import { metaAttribute, pageMetadata, pageStructuredData, pages, sitemapXml } from '../src/seo.js'
 
 const dist = new URL('../dist/', import.meta.url)
 const escapeHtml = value => value.replace(/[&<>"']/g, character => ({
@@ -37,18 +37,19 @@ try {
       )
     ]
 
-    if (name === 'home') {
-      const json = JSON.stringify(profileSchema).replace(/</g, '\\u003c')
-      tags.push(`<script type="application/ld+json" id="profile-schema">${json}</script>`)
-    }
+    const json = JSON.stringify(pageStructuredData(name)).replace(/</g, '\\u003c')
+    tags.push(`<script type="application/ld+json" id="page-schema">${json}</script>`)
 
     const appHtml = await render(page.path)
     const document = template
       .replace(/<!--seo:start-->[\s\S]*?<!--seo:end-->/, () => tags.join('\n  '))
       .replace('<!--app-html-->', () => appHtml)
     const file = page.path === '/' ? 'index.html' : `${page.path.slice(1)}.html`
-    await writeFile(new URL(file, dist), document)
+    const outputFile = new URL(file, dist)
+    await mkdir(new URL('.', outputFile), { recursive: true })
+    await writeFile(outputFile, document)
   }
+  await writeFile(new URL('sitemap.xml', dist), sitemapXml())
 } finally {
   await rm(serverOutput, { recursive: true, force: true })
 }

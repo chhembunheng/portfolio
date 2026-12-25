@@ -3,8 +3,8 @@
     <div class="container footer-inner">
       <p>© {{ new Date().getFullYear() }} {{ profile.name }}</p>
       <div>
-        <a :href="profile.github">GitHub</a>
-        <a :href="profile.linkedin">LinkedIn</a>
+        <a :href="profile.github" rel="me">GitHub</a>
+        <a :href="profile.linkedin" rel="me">LinkedIn</a>
         <a :href="'mailto:' + profile.email">Email</a>
       </div>
     </div>

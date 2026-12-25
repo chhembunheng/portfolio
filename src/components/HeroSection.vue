@@ -4,12 +4,14 @@
       <p class="meta location"><span aria-hidden="true"></span>{{ profile.location }}</p>
       <h1>Chhem <span>Bunheng.</span></h1>
       <p class="role">{{ profile.role }}</p>
+      <p class="description">I’m {{ profile.givenName }}, a backend developer at WINTECH in Phnom Penh, Cambodia. I build university systems, REST APIs, tuition payment integrations, and digital academic certificates.</p>
       <p class="description">I build backend systems for universities, from student enrollment and tuition payments to academic records and digital certificates.</p>
       <div class="hero-actions">
         <router-link to="/work" class="button">View selected work <span aria-hidden="true">↗</span></router-link>
         <router-link to="/resume" class="button button-outline">Read my résumé</router-link>
       </div>
     </div>
+    <div class="hero-illustration" aria-hidden="true"></div>
     <img class="hero-illustration hero-illustration-light" :src="deskIllustration" alt="" width="880" height="467" decoding="async" />
     <img class="hero-illustration hero-illustration-dark" :src="darkDeskIllustration" alt="" width="880" height="467" decoding="async" />
   </section>
@@ -31,6 +33,8 @@ h1 span { display: inline-block; color: var(--accent); }
 .role { margin-top: clamp(.9rem, 1.8vw, 1.35rem); font-size: clamp(1.12rem, 2.1vw, 1.55rem); font-weight: 600; letter-spacing: -.025em; }
 .description { margin-top: .65rem; max-width: 33rem; color: var(--muted); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .62rem; margin-top: 1.55rem; }
+.hero-illustration { width: 100%; max-width: 23rem; aspect-ratio: 880 / 467; justify-self: end; background: url('../assets/developer-desk.webp') center / contain no-repeat; }
+:global([data-theme='dark'] .hero-illustration) { background-image: url('../assets/developer-desk-dark.webp'); }
 .hero-illustration { width: 100%; max-width: 23rem; height: auto; justify-self: end; }
 .hero-illustration-dark { display: none; }
 :global([data-theme='dark'] .hero-illustration-light) { display: none; }
