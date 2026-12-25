@@ -1,7 +1,9 @@
 {
   "buildCommand": "npm run build",
+  "trailingSlash": false,
   "rewrites": [
     { "source": "/work", "destination": "/work.html" },
+    { "source": "/work/:slug", "destination": "/work/:slug.html" },
     { "source": "/experience", "destination": "/experience.html" },
     { "source": "/skills", "destination": "/skills.html" },
     { "source": "/resume", "destination": "/resume.html" },

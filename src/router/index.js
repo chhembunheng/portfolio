@@ -1,6 +1,7 @@
 import { createMemoryHistory, createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import { pages } from '../seo.js'
+import { caseStudyProjects } from '../data/portfolio.js'
 import { startRouteProgress, finishRouteProgress } from '../composables/useRouteProgress'
 
 const routes = [
@@ -33,7 +34,13 @@ const routes = [
     path: pages.contact.path,
     name: 'contact',
     component: () => import('../views/ContactView.vue')
-  }
+  },
+  ...caseStudyProjects.map(project => ({
+    path: pages[project.caseStudy.slug].path,
+    name: project.caseStudy.slug,
+    component: () => import('../views/ProjectView.vue'),
+    props: { project }
+  }))
 ]
 
 export function createPortfolioRouter() {
