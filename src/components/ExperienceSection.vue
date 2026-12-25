@@ -48,7 +48,7 @@ import { education, profile, roles, university } from '../data/portfolio'
 <style scoped>
 .experience-group { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr); gap: clamp(1rem, 5vw, 4rem); border-top: 1px solid var(--rule); }
 .company { padding-block: 1.25rem; }
-.company h2 { font: 650 clamp(1.35rem, 2.45vw, 1.95rem)/1.16 var(--font-sans); letter-spacing: -.045em; }
+.company h2 { font: 650 clamp(1.35rem, 2.45vw, 1.95rem)/1.16 var(--font-heading); letter-spacing: -.045em; }
 .company p { margin-top: .65rem; }
 .role { padding-block: 1.25rem 1.65rem; border-bottom: 1px solid var(--rule); }
 .role:last-child { border-bottom: none; }

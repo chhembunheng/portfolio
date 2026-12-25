@@ -1,5 +1,5 @@
 <template>
-  <section class="container page-section">
+  <section class="container page-section" :class="{ 'featured-projects': featured }">
     <header v-if="featured" class="section-heading">
       <h2>Selected work</h2>
       <router-link to="/work" class="text-link">All projects <span aria-hidden="true">↗</span></router-link>
@@ -41,12 +41,12 @@ const visibleGroups = computed(() => props.featured
 </script>
 
 <style scoped>
+.featured-projects { padding-block: clamp(2.75rem, 5vw, 4.5rem); }
 .project-group + .project-group { margin-top: clamp(2rem, 5vw, 3.5rem); }
-.project-group-heading { margin-bottom: .85rem; font: 650 clamp(1.35rem, 2.3vw, 1.95rem)/1.15 var(--font-sans); letter-spacing: -.045em; }
+.project-group-heading { margin-bottom: .85rem; font: 650 clamp(1.35rem, 2.3vw, 1.95rem)/1.15 var(--font-heading); letter-spacing: -.045em; }
 .projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
-.project-card { display: flex; flex-direction: column; gap: .85rem; padding: clamp(1.15rem, 3vw, 2.25rem); border: 1px solid var(--rule); background: var(--surface); }
-.project-group:first-of-type .project-card:first-child { background: var(--surface-alt); }
-.project-card h3 { font: 650 clamp(1.55rem, 2.75vw, 2.45rem)/1.1 var(--font-sans); letter-spacing: -.055em; }
+.project-card { display: flex; flex-direction: column; gap: .85rem; padding: clamp(1.15rem, 2.5vw, 1.8rem); border: 1px solid var(--rule); border-radius: .7rem; background: var(--surface); }
+.project-card h3 { font: 650 clamp(1.45rem, 2.2vw, 1.95rem)/1.1 var(--font-heading); letter-spacing: -.055em; }
 .project-description { color: var(--muted); max-width: 37rem; }
 .project-link { align-self: flex-start; margin-top: auto; }
 @media (max-width: 690px) {

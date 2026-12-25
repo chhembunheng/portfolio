@@ -26,7 +26,7 @@ import { profile } from '../data/portfolio'
 <style scoped>
 .contact-card { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem 3rem; background: var(--surface-alt); border: 1px solid var(--rule); padding: clamp(1rem, 4vw, 2.75rem); }
 .contact-card > div { min-width: 0; }
-.email { display: inline-block; font: 650 clamp(1.15rem, 3.35vw, 2.65rem)/1.15 var(--font-sans); letter-spacing: -.05em; margin-top: .4rem; overflow-wrap: anywhere; }
+.email { display: inline-block; font: 650 clamp(1.15rem, 3.35vw, 2.65rem)/1.15 var(--font-heading); letter-spacing: -.05em; margin-top: .4rem; overflow-wrap: anywhere; }
 .email:hover { color: var(--accent); }
 .contact-links { display: flex; align-content: start; flex-wrap: wrap; gap: .4rem 1.1rem; color: var(--muted); }
 .contact-links p { flex-basis: 100%; }

@@ -184,7 +184,7 @@ function resetFilters() {
 .directory-group h2,
 .directory-empty h2 {
   color: var(--ink);
-  font: 640 1.075rem/1.35 var(--font-sans);
+  font: 640 1.075rem/1.35 var(--font-heading);
   letter-spacing: -.02em;
 }
 

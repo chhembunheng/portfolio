@@ -2,7 +2,7 @@
   <header class="site-header">
     <div class="container nav-inner">
       <router-link to="/" class="brand" aria-label="Chhem Bunheng home" @click="menuOpen = false">
-        <span class="monogram" aria-hidden="true">CB</span>
+        <span class="brand-logo" aria-hidden="true"></span>
         <span>Chhem Bunheng</span>
       </router-link>
 
@@ -47,12 +47,12 @@ const items = [
 .site-header { border-bottom: 1px solid var(--rule); position: relative; z-index: 2; }
 .nav-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .brand { display: inline-flex; align-items: center; gap: .65rem; font-size: .95rem; font-weight: 700; white-space: nowrap; }
-.monogram { display: grid; place-items: center; width: 33px; height: 33px; background: var(--primary); color: var(--button-text); font: 500 .76rem var(--font-mono); }
+.brand-logo { display: block; width: 36px; height: 36px; flex-shrink: 0; border-radius: .4rem; background: var(--primary); mask: url('/favicon.png') center / contain no-repeat; mask-mode: luminance; }
 nav, .nav-actions { display: flex; align-items: center; gap: clamp(.75rem, 2vw, 1.8rem); }
 nav a { color: var(--muted); font-size: .87rem; font-weight: 600; }
 nav a:hover, nav a.router-link-active { color: var(--accent); }
 .nav-actions { gap: .55rem; }
-.icon-button { display: grid; place-items: center; padding: .35rem; min-inline-size: 2.35rem; min-block-size: 2.35rem; border: 1px solid transparent; background: transparent; cursor: pointer; }
+.icon-button { display: grid; place-items: center; padding: .35rem; min-inline-size: 2.35rem; min-block-size: 2.35rem; border: 1px solid transparent; border-radius: .4rem; background: transparent; cursor: pointer; }
 .icon-button:hover { border-color: var(--rule); }
 .theme-button { min-inline-size: 2.4rem; min-block-size: 2.4rem; border-color: var(--rule); }
 .theme-button:hover { border-color: var(--primary); background: var(--surface-alt); }

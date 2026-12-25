@@ -92,7 +92,7 @@ import { accountService, education, languages, profile, roles, skillGroups, univ
 .resume-page { padding-block: clamp(1.5rem, 5vw, 4rem); }
 .resume-sheet { width: min(100%, 940px); margin-inline: auto; padding: clamp(1.15rem, 5vw, 3.5rem); border: 1px solid var(--rule); background: var(--surface); }
 .resume-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; column-gap: 1rem; }
-.resume-header h1 { font: 700 clamp(2.6rem, 5.4vw, 4.25rem)/1 var(--font-sans); letter-spacing: -.05em; margin-top: .35rem; }
+.resume-header h1 { font: 700 clamp(2.6rem, 5.4vw, 4.25rem)/1 var(--font-heading); letter-spacing: -.05em; margin-top: .35rem; }
 .resume-role { font-weight: 700; margin-top: .65rem; }
 .resume-links { display: flex; flex-wrap: wrap; gap: .22rem .9rem; list-style: none; padding: 0; margin-top: .65rem; color: var(--muted); font-size: .88rem; overflow-wrap: anywhere; }
 .resume-links a { text-decoration: underline; text-underline-offset: .2em; }
